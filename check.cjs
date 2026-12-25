@@ -11,7 +11,7 @@ const assert = require("node:assert/strict");
       [320, 568],
     ]) {
       await p.setViewportSize({ width, height });
-      await p.goto("http://127.0.0.1:" + (process.env.PORT || 3018) + "");
+      await p.goto(process.env.TEST_URL || "http://127.0.0.1:" + (process.env.PORT || 3018));
       await p.waitForTimeout(800);
       await p.screenshot({
         path: process.env.TEMP + "/natal" + width + ".png",
@@ -24,6 +24,9 @@ const assert = require("node:assert/strict");
       await p.click('a[href="#recado"]');
       await p.click('a[href="#nome"]');
       for (const name of [
+        "BRUNO Silva",
+        "Dayane",
+        "GuStAvO",
         "Lucas",
         "Hortência",
         "ORTENCIA",
@@ -32,7 +35,17 @@ const assert = require("node:assert/strict");
       ]) {
         await p.fill("input", name);
         await p.click(".open");
-        await p.waitForSelector(".contract, .agreement", { timeout: 4000 });
+        await p.waitForSelector("#nome article", { timeout: 12000 });
+        const text = await p.innerText("#nome");
+        if (/^(bruno|dayane)/i.test(name)) {
+          assert.match(text, /bruno/i.test(name) ? /Feliz Natal, pai!.*aqui com a gente/ : /vida longa e próspera/);
+          assert.match(text, /te amo/i);
+          assert.doesNotMatch(text, /contrato|aniversário/i);
+          await p.click(".reset");
+          continue;
+        }
+        assert.equal(text.includes("23 de maio"), /gustavo/i.test(name));
+        assert.equal(text.includes("paga a prenda"), /gustavo/i.test(name));
         assert.equal(
           (await p.innerText("#nome")).includes("companhia. ❤️"),
           /ort/i.test(name),
@@ -53,6 +66,8 @@ const assert = require("node:assert/strict");
             p.click(".download"),
           ]);
           const pdf = require("node:fs").readFileSync(await file.path());
+          if (process.env.PDF_PREVIEW && /gustavo/i.test(name))
+            require("node:fs").writeFileSync(process.env.PDF_PREVIEW, pdf);
           assert.equal(pdf.subarray(0,4).toString(), "%PDF");
           assert.equal((await require("pdf-lib").PDFDocument.load(pdf)).getPageCount(),1);
           await p.click(".agreement .reset");

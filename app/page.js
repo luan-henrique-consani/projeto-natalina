@@ -57,6 +57,12 @@ function Agreement({ result, paused }) {
         <p><b>Art. 1º</b> As partes se comprometem a transformar pelo menos um “vamos marcar” em um rolê de verdade.</p>
         <p><b>Art. 2º</b> Fica proibido esquecer o aniversário do Luan, dia <b>28 de dezembro</b>. Este documento já vale como lembrete.</p>
         <p><b>Art. 3º</b> A renovação é automática e irrevogável. Alegar que “achei que era só um cartão de Natal” não anula a assinatura.</p>
+        {result.gustavo && (
+          <>
+            <p><b>Art. 4º</b> Luan se compromete a não esquecer o aniversário do Gustavo, dia <b>23 de maio</b>. Afinal, se o meu tá no art. 2º, o dele também tinha que entrar.</p>
+            <p><b>Art. 5º</b> Se um de nós trocar o outro por uma mulher, quem der o bolo paga a prenda que os dois combinarem. Vale pros dois, sem choro.</p>
+          </>
+        )}
         <div className="signatures">
           <div><span>Luan</span>Contratante</div>
           <div><span className="autograph">{result.name}</span>Contratado(a)</div>
@@ -159,10 +165,14 @@ function Ending({ paused }) {
           <h2>{result.name},</h2>
           <p>{result.message}</p>
           {result.extra && <p>{result.extra}</p>}
+          {result.family ? (
+            <div className="signature">Com amor, seu filho Luan</div>
+          ) : <>
           <div className="contract">
             Contrato de amizade renovado para <strong>2027</strong>
           </div>
           <small>Ah, e lembra que dia 28 é meu aniversário, hein? 👀</small>
+          </>}
           <button className="reset" onClick={() => setResult(null)}>
             Trocar o nome
           </button>
@@ -238,6 +248,7 @@ export default function Page() {
         </article>
       </section>
       <Ending paused={paused} />
+      <footer style={{ position: "relative", textAlign: "center", padding: "0 0 24px", fontSize: 12, color: "var(--gold)" }}>Versão 1.1</footer>
     </main>
   );
 }
