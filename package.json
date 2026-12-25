@@ -1,0 +1,36 @@
+{
+  "name": "projeto-natalina",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node check.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luan-henrique-consani/projeto-natalina.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/luan-henrique-consani/projeto-natalina/issues"
+  },
+  "homepage": "https://github.com/luan-henrique-consani/projeto-natalina#readme",
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/great-vibes": "^6.0.0",
+    "canvas-confetti": "^1.9.4",
+    "html-to-image": "^2.3.8",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
